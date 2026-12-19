@@ -1,0 +1,133 @@
+alias: Nursery diaper display
+description: Log diapers, manage the rash toggle and publish a shared calendar summary.
+triggers:
+- trigger: mqtt
+  topic: huckleberry/diaper/command
+  payload: poop
+  id: poop
+- trigger: mqtt
+  topic: huckleberry/diaper/command
+  payload: pee
+  id: pee
+- trigger: mqtt
+  topic: huckleberry/diaper/command
+  payload: both
+  id: both
+- trigger: mqtt
+  topic: huckleberry/diaper/command
+  payload: dry
+  id: dry
+- trigger: mqtt
+  topic: huckleberry/diaper/command
+  payload: refresh
+  id: refresh
+- trigger: mqtt
+  topic: huckleberry/diaper/command
+  payload: rash_on
+  id: rash_on
+- trigger: mqtt
+  topic: huckleberry/diaper/command
+  payload: rash_off
+  id: rash_off
+- trigger: state
+  entity_id: sensor.example_diaper
+  id: diaper_changed
+- trigger: state
+  entity_id: input_boolean.example_diaper_rash
+  id: care_alert
+- trigger: time_pattern
+  minutes: /2
+  id: poll
+- trigger: homeassistant
+  event: start
+  id: startup
+conditions: []
+actions:
+- choose:
+  - conditions:
+    - condition: trigger
+      id: poop
+    sequence:
+    - action: huckleberry.log_diaper_poo
+      target: {}
+      data:
+        device_id: CHILD_DEVICE_ID
+        diaper_rash: '{{ is_state(''input_boolean.example_diaper_rash'', ''on'') }}'
+    - delay: 00:00:02
+  - conditions:
+    - condition: trigger
+      id: pee
+    sequence:
+    - action: huckleberry.log_diaper_pee
+      target: {}
+      data:
+        device_id: CHILD_DEVICE_ID
+        diaper_rash: '{{ is_state(''input_boolean.example_diaper_rash'', ''on'') }}'
+    - delay: 00:00:02
+  - conditions:
+    - condition: trigger
+      id: both
+    sequence:
+    - action: huckleberry.log_diaper_both
+      target: {}
+      data:
+        device_id: CHILD_DEVICE_ID
+        diaper_rash: '{{ is_state(''input_boolean.example_diaper_rash'', ''on'') }}'
+    - delay: 00:00:02
+  - conditions:
+    - condition: trigger
+      id: dry
+    sequence:
+    - action: huckleberry.log_diaper_dry
+      target: {}
+      data:
+        device_id: CHILD_DEVICE_ID
+        diaper_rash: '{{ is_state(''input_boolean.example_diaper_rash'', ''on'') }}'
+    - delay: 00:00:02
+  - conditions:
+    - condition: trigger
+      id: rash_on
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.example_diaper_rash
+  - conditions:
+    - condition: trigger
+      id: rash_off
+    sequence:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.example_diaper_rash
+- choose:
+  - conditions:
+    - condition: trigger
+      id:
+      - poll
+      - refresh
+      - startup
+    sequence:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: sensor.example_diaper
+    - delay: 00:00:01
+- condition: not
+  conditions:
+  - condition: state
+    entity_id: calendar.example_events
+    state:
+    - unknown
+    - unavailable
+- action: calendar.get_events
+  target:
+    entity_id: calendar.example_events
+  data:
+    start_date_time: '{{ (today_at() - timedelta(days=7)).isoformat() }}'
+    end_date_time: '{{ now().isoformat() }}'
+  response_variable: diaper_calendar
+- action: mqtt.publish
+  data:
+    topic: huckleberry/diaper/status
+    qos: 1
+    retain: true
+mode: queued
+max: 20

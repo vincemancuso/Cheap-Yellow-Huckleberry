@@ -1,0 +1,30 @@
+{% set events = diaper_calendar.get('calendar.example_events', {}).get('events', []) %} {% set ns = namespace(changes=0, wet=0, dirty=0, both=0, last_wet=0, last_dirty=0) %} {% set midnight = as_timestamp(today_at()) | int(0) %} {% for event in events %}
+  {% set description = event.get('description', '') | lower %}
+  {% if description is match('^diaper(?: change)?:') %}
+    {% set event_epoch = as_timestamp(event.get('start'), 0) | int(0) %}
+    {% set is_wet = 'pee' in description or 'wet' in description or
+    'both' in description %}
+    {% set is_dirty = 'poo' in description or 'poop' in description or
+    'dirty' in description or 'both' in description %}
+    {% set is_both = 'both' in description %}
+    {% set is_dry = 'dry' in description %}
+    {% if event_epoch >= midnight and not is_dry %}
+      {% set ns.changes = ns.changes + 1 %}
+    {% endif %}
+    {% if is_wet %}
+      {% if event_epoch >= midnight %}
+        {% set ns.wet = ns.wet + 1 %}
+      {% endif %}
+      {% set ns.last_wet = [ns.last_wet, event_epoch] | max %}
+    {% endif %}
+    {% if is_dirty %}
+      {% if event_epoch >= midnight %}
+        {% set ns.dirty = ns.dirty + 1 %}
+      {% endif %}
+      {% set ns.last_dirty = [ns.last_dirty, event_epoch] | max %}
+    {% endif %}
+    {% if is_both and event_epoch >= midnight %}
+      {% set ns.both = ns.both + 1 %}
+    {% endif %}
+  {% endif %}
+{% endfor %} {% set source = trigger.id if trigger is defined and trigger.id is defined else 'manual' %} {% set last_state = states('sensor.example_diaper') %} {% set last_valid = last_state not in ['unknown', 'unavailable', 'none', ''] %} {% set rash_active = is_state('input_boolean.example_diaper_rash', 'on') %} {{ {'count_today': ns.changes, 'wet_count_today': ns.wet, 'dirty_count_today': ns.dirty, 'both_count_today': ns.both, 'last_wet_epoch': ns.last_wet, 'last_dirty_epoch': ns.last_dirty, 'last_epoch': (as_timestamp(last_state) | int(0)) if last_valid else 0, 'last_type': state_attr('sensor.example_diaper', 'type') or 'None', 'care_alert': 'RASH - USE CREAM' if rash_active else '', 'rash_active': rash_active, 'source': source} | to_json }}

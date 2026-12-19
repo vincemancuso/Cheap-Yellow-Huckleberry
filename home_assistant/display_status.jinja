@@ -1,0 +1,37 @@
+{% set mid = as_timestamp(today_at())|int %}
+{% set ns = namespace(oz=0, bottles=0, feeds=0, missing=false, last=0, kind='', sleep=0, count=0, history=[]) %}
+{% for e in journal['calendar.example_events'].events | sort(attribute='start',reverse=true) %}
+  {% set start = as_timestamp(e.start,0)|int %}
+  {% set end = as_timestamp(e.end,0)|int %}
+  {% set title = e.summary|lower %}
+  {% if 'sleep' in title and end > start %}
+    {% if end > mid %}
+      {% set ns.sleep = ns.sleep + end - [start,mid]|max %}
+      {% set ns.count = ns.count+1 %}
+    {% endif %}
+    {% if ns.history|length < 4 %}{% set ns.history=ns.history+[[start,end]] %}{% endif %}
+  {% elif 'bottle' in title or 'nurs' in title or 'breastfeed' in title %}
+    {% set bottle = 'bottle' in title %}
+    {% set match = title|regex_findall('([0-9.]+) *(ml|oz)') %}
+    {% set oz = (match[0][0]|float(0)/(29.57353 if match[0][1]=='ml' else 1)) if match else 0 %}
+    {% if start>ns.last %}
+      {% set ns.last=start %}
+      {% set ns.kind=('Bottle' ~ ((' ' ~ oz|round(1) ~ ' oz') if oz else '')) if bottle else 'Nursing' %}
+    {% endif %}
+    {% if start>=mid %}
+      {% set ns.feeds=ns.feeds+1 %}
+      {% if bottle %}
+        {% set ns.bottles=ns.bottles+1 %}
+        {% set ns.oz=ns.oz+oz %}
+        {% if not oz %}{% set ns.missing=true %}{% endif %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% set s='sensor.example_sleep' %}
+{% set n='sensor.example_nursing' %}
+{{ dict(ts=as_timestamp(now())|int, oz=(-1 if ns.missing else ns.oz|round(1)), feeds=ns.feeds,
+ avg=((ns.oz/ns.bottles)|round(1) if ns.bottles and not ns.missing else -1),
+ last=ns.last,kind=ns.kind,sleep=states(s),nurse=states(n),side=state_attr(n,'current_active_side') or '',
+ start=as_timestamp(state_attr(s,'current_start'),0)|int, paused=as_timestamp(state_attr(s,'current_end'),0)|int,
+ seconds=ns.sleep, sessions=ns.count,history=ns.history) | to_json }}

@@ -1,0 +1,9 @@
+{
+  "device_id": "REPLACE_WITH_HOME_ASSISTANT_DEVICE_ID",
+  "calendar": "calendar.example_events",
+  "diaper": "sensor.example_diaper",
+  "bottle": "sensor.example_bottle",
+  "sleep": "sensor.example_sleep",
+  "nursing": "sensor.example_nursing",
+  "rash": "input_boolean.example_diaper_rash"
+}

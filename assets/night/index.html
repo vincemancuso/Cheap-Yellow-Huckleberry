@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><title>HomeView Night • 320 × 480</title>
+<style>
+@font-face{font-family:Manrope;src:url("../fonts/Manrope-latin.woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:#363a44;display:flex;gap:12px;color:#f6f8ff;font:700 15px Manrope}
+main{flex:none;width:320px;height:480px;background:linear-gradient(125deg,#0c162c,#050d1f 58%,#091329);padding:0 10px;display:grid;grid-template-rows:44px 91px 54px 9px 151px 8px 47px 10px 60px;align-content:start}
+header,button,section,nav,span{display:flex;align-items:center}
+header{font-size:21px;font-weight:800;gap:8px}
+header:before{content:'';width:9px;height:9px;background:#4ee698;border-radius:50%;box-shadow:0 0 7px #4ee69866}
+time{margin-left:auto;font-size:16px}
+button,section,nav{font:inherit;color:inherit;border:1px solid #405775;border-top-color:#647fa5;background:linear-gradient(150deg,#213351,#111d32 76%);border-radius:16px;justify-content:center;padding:0;gap:9px}
+button{font-size:20px;font-weight:800}
+.power{width:40px;height:40px;border-radius:50%}
+svg{height:23px;width:23px}
+article{color:#aec6ff;line-height:21px}
+strong{display:block;color:#fff;font-size:37px;line-height:42px;font-weight:800;letter-spacing:-1px}
+article span{gap:6px;margin-top:2px}
+section{gap:0}
+section span{flex:1;flex-direction:column;color:#bacdf4;font-size:13px;line-height:17px}
+section span+span{border-left:1px solid #536682}
+b{font-size:21px;line-height:23px;color:white}
+div{grid-row:5;display:grid;gap:7px}
+#Diapers div{grid-template-columns:1fr 1fr}
+i{font:34px/1 'Apple Color Emoji';font-style:normal}
+article i{font-size:17px}
+.both i{font-size:26px;letter-spacing:-5px;margin-right:4px}
+.blue{background:linear-gradient(155deg,#2979cb,#124790 85%);border-color:#569be9}
+.amount{justify-content:space-between;padding:0 13px;font-size:29px}
+.amount span{background:#263d61;width:43px;height:43px;border-radius:50%;justify-content:center;border:1px solid #58769e;font-size:26px}
+aside{grid-row:7}
+aside button{width:100%;height:100%;font-size:17px;justify-content:start;padding:0 14px}
+aside i{font-size:24px}
+small{margin-left:auto;color:#c0d5ff}
+aside button:after{content:'›';font-size:23px;margin-left:auto}
+small+em{display:none}
+nav{grid-row:9;gap:0;padding:4px;margin:0 -5px;border-radius:20px}
+nav span{flex:1;height:100%;flex-direction:column;justify-content:center;gap:2px;font-size:13px}
+.on{background:linear-gradient(130deg,#275896,#102e56);border-radius:15px;color:#8bd5ff}
+</style>
+<body><script>
+const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2">'+ '<path d="'+d+'"/></svg>'
+const tabs=['Diapers','Feeding','Sleep'],paths=['M2 4H22V9A10 10 0 0 1 2 9Z M2 10Q10 10 10 19M22 10Q14 10 14 19','M9 7V5Q9 4 10 4V3A2 2 0 0 1 14 3V4Q15 4 15 5V7M7 7H17V10H7ZM7 10L6 13V21H18V13L17 10M7 14H11M7 17H10','M21 14A9.5 9.5 0 1 1 10 3A8.5 8.5 0 0 0 21 14Z']
+const tile=(emoji,t,c='')=>'<button class="'+c+'"><i>'+emoji+'</i>'+t+'</button>'
+function screen(n,label,age,emoji,detail,stats,actions,row){
+document.body.insertAdjacentHTML('beforeend','<main id="'+tabs[n]+'"><header>'+tabs[n]+'<time>10:42 PM</time><button class="power">'+icon('M12 2V11M6 5A9 9 0 1 0 18 5')+'</button></header><article>'+label+'<strong>'+age+'</strong><span><i>'+emoji+'</i>'+detail+'</span></article><section>'+stats.map(([a,b])=>'<span><b>'+a+'</b>'+b+'</span>').join('')+'</section><div>'+actions+'</div><aside>'+row+'</aside><nav>'+tabs.map((t,j)=>'<span class="'+(n===j?'on':'')+'">'+icon(paths[j])+t+'</span>').join('')+'</nav></main>')}
+screen(0,'Last change','1h 24m ago','💧','Wet · 9:18 PM',[[7,'Changes'],[5,'Wet'],[3,'Dirty']],tile('💩','Poop')+tile('💧','Pee')+tile('💩💧','Both','both')+tile('🩲','Dry'),tile('🧴','Rash care<small>Off</small>'))
+screen(1,'Last feed','42m ago','🍼','Bottle · 4 oz · 10:00 PM',[['24 oz','Today'],[6,'Feeds'],['4 oz','Average']],'<button class="amount"><span>−</span>4 oz<span>+</span></button>'+tile('🍼','Log bottle','blue'),tile('🩷','Nursing'))
+screen(2,'Asleep for','32m','🌙','Since 10:10 PM',[['12h 15m','Today'],[3,'Sleeps']],tile('🌅','Wake & save','blue')+'<button>'+icon('M8 4V20M16 4V20')+'Pause timer</button>','<button>'+icon('M12 3A9 9 0 1 0 12.01 3M12 7V12L16 14')+'Sleep history</button>')
+</script>
+<style>
+i{display:flex;align-items:center}
+i svg{width:1em;height:1em}
+.both i{gap:-1px}
+.both svg{margin-right:-3px}
+aside small{margin-left:auto}
+aside button:has(small):after{margin-left:0}
+article{line-height:20px}
+article strong{line-height:43px}
+article span{margin-top:0}
+#Feeding div{grid-template-rows:1fr 1fr}
+</style>
+<script>
+const draw=(a,b,c,shape)=>'<svg viewBox="0 0 40 40"><defs><radialGradient id="'+a+'" cx=".36" cy=".22" r=".78"><stop stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient></defs>'+shape+'</svg>'
+const brown=draw('caramel','#ffca7b','#91401c',[0,1,2].map(k=>'<path transform="translate('+(k*4)+' '+(-9*k)+') scale('+(1-k*.2)+' 1)" fill="url(#caramel)" d="M3 30 Q3 24 14 23 Q24 23 19 15 Q29 18 28 23 C40 25 40 36 30 36 H11 Q3 36 3 30"/>').join(''))
+const dry=draw('cotton','#fff','#adc2e0','<path fill="url(#cotton)" d="M2 8 Q20 4 38 8L37 23Q29 23 27 34H13Q11 23 3 23Z"/><path d="M3 11Q20 15 37 11" fill="none" stroke="#abc3df" stroke-width="2"/><path fill="none" stroke="#21ac80" stroke-width="4" stroke-linecap="round" d="M15 22l4 4 7-8"/>')
+const sun=draw('gold','#fff4a5','#ff9d15','<path fill="url(#gold)" d="M6 31A14 14 0 0 1 34 31Z"/><path d="M2 34H38M20 5V11M5 12L10 17M35 12L30 17" stroke="#ffc859" stroke-width="4" stroke-linecap="round"/>')
+for(const i of document.querySelectorAll('i'))i.innerHTML=i.innerHTML.replace('💩',brown).replace('🩲',dry).replace('🌅',sun)
+</script>
