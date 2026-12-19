@@ -5,6 +5,8 @@
 
 A bedside touchscreen for logging diapers, feeding and sleep in Huckleberry through Home Assistant. It runs on a 4-inch ESP32 display. Tap to wake it, log an event, then use the top-right power button to turn off the backlight. Wi-Fi stays connected.
 
+**Installing with an AI coding agent?** Open the [agent installation guide](AI_INSTALL.md) and copy the starter prompt. It covers first-time setup, adding a display and updating an existing one.
+
 ## Main screens
 
 Captured from the firmware renderer using sample data. Select any screenshot to view it at the display’s native **320 × 480** resolution.
