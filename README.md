@@ -5,7 +5,11 @@
 
 A bedside touchscreen for logging diapers, feeding and sleep in Huckleberry through Home Assistant. It runs on a 4-inch ESP32 display. Tap to wake it, log an event, then use the top-right power button to turn off the backlight. Wi-Fi stays connected.
 
-![Feeding preview showing how to make nursing or bottle the primary screen](assets/night/feeding-preview.png)
+## Main screens
+
+Captured from the firmware renderer using sample data. Select any screenshot to view it at the display’s native **320 × 480** resolution.
+
+[![Diapers showing the last change and daily counts](assets/night/diapers.png)](assets/night/diapers.png) [![Feeding showing bottle controls and the nursing shortcut](assets/night/feeding.png)](assets/night/feeding.png) [![Sleep showing an active timer and sleep history shortcut](assets/night/sleep.png)](assets/night/sleep.png)
 
 - **Diapers** shows the last change and today's wet, dirty and combined counts. Log wet, dirty, both or dry. Toggle rash care for future entries.
 - **Feeding** logs bottles in half-ounce steps and controls nursing timers. Open the other feeding mode and tap the preference bar to make it primary on this display.
