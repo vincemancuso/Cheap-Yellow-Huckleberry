@@ -1,5 +1,8 @@
 # Cheap Yellow Huckleberry
 
+> **How this project was built**
+> A human maintainer guided the high-level architecture and tested the display on physical hardware. OpenAI Codex, a generative AI coding agent powered by GPT-6, generated the project code, including the ESP32 firmware, Home Assistant automation generator and automated tests.
+
 A bedside touchscreen for logging diapers, feeding and sleep in Huckleberry through Home Assistant. It runs on a 4-inch ESP32 display. Tap to wake it, log an event, then use the top-right power button to turn off the backlight. Wi-Fi stays connected.
 
 ![Feeding preview showing how to make nursing or bottle the primary screen](assets/night/feeding-preview.png)
@@ -152,3 +155,7 @@ SANITIZE=1 python tests/check.py
 ```
 
 The host suite checks 14 RGB565 screen references and decoded artwork. It cannot verify a physical panel or the actions available in your installation. No browser tools are needed to flash. For artwork changes only, install Node.js, run `npm install --no-save playwright pngjs sharp`, then `npx playwright install chromium` and `node assets/night/render.cjs candidate.h`. Inspect the candidate before replacing the checked-in header. Browser versions and operating system emoji fonts can change the rendered result.
+
+## License
+
+The project code is available under the [MIT License](LICENSE). The bundled Manrope font remains under the [SIL Open Font License 1.1](assets/fonts/OFL-Manrope.txt).
